@@ -1,0 +1,98 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2rem 1rem;
+    color: #202124;
+    background: #f5f6f8;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 42rem;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 1.25rem rgb(0 0 0 / 8%);
+}
+
+.field {
+    margin: 1.25rem 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 650;
+}
+
+input,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #73777f;
+    border-radius: 0.35rem;
+    color: inherit;
+    background: #fff;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #145fc7;
+    outline-offset: 2px;
+}
+
+.help {
+    margin: 0.35rem 0 0;
+    color: #454950;
+    font-size: 0.95rem;
+}
+
+button {
+    padding: 0.75rem 1.2rem;
+    border: 0;
+    border-radius: 0.35rem;
+    color: #fff;
+    background: #174ea6;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #123d83;
+}
+
+.notice {
+    margin: 1rem 0;
+    padding: 0.85rem 1rem;
+    border-left: 4px solid #174ea6;
+    background: #edf3fc;
+}
+
+.honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 0;
+        padding: 1.25rem;
+    }
+}

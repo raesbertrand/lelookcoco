@@ -1,0 +1,3 @@
+# Exemple Apache à placer dans /data/.htaccess si le répertoire
+# se trouve malgré tout sous la racine web.
+Require all denied
