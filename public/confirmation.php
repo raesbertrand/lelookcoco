@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $token = (string) ($_POST['token'] ?? '');
 
-        if (!preg_match('/\\A[a-f0-9]{64}\\z/', $token)) {
+        if (!preg_match('/\A[a-f0-9]{64}\z/', $token)) {
             $message = 'Ce lien de confirmation est invalide.';
             $status = 400;
         } else {
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 } elseif ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $token = (string) ($_GET['token'] ?? '');
-    if (!preg_match('/\\A[a-f0-9]{64}\\z/', $token)) {
+    if (!preg_match('/\A[a-f0-9]{64}\z/', $token)) {
         $message = 'Ce lien de confirmation est invalide.';
         $status = 400;
     }
@@ -55,22 +55,27 @@ http_response_code($status);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
     <title>Confirmation de l'inscription</title>
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; } :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }</style>
 </head>
-<body>
-<main class="container">
-    <h1>Confirmation</h1>
+<body class="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10 text-slate-900 antialiased">
+<main class="w-full max-w-xl rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-10">
+    <span class="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">Inscription</span>
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-950">Confirmation</h1>
     <?php if ($message !== null): ?>
-        <p role="status" aria-live="polite"><?= e($message) ?></p>
+        <p class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 leading-7 text-slate-700" role="status" aria-live="polite"><?= e($message) ?></p>
     <?php else: ?>
-        <p>Pour terminer votre inscription, confirmez votre demande :</p>
-        <form method="post" action="confirmation.php">
+        <p class="mt-4 leading-7 text-slate-600">Pour terminer ton inscription, confirme ta demande en cliquant sur le bouton ci-dessous.</p>
+        <form class="mt-7" method="post" action="confirmation.php">
             <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
             <input type="hidden" name="token" value="<?= e($token) ?>">
-            <button type="submit">Confirmer mon inscription</button>
+            <button type="submit" class="w-full rounded-xl bg-blue-600 px-5 py-3.5 font-semibold text-white transition hover:bg-blue-700">Confirmer mon inscription</button>
         </form>
     <?php endif; ?>
-    <p><a href="index.php">Retour au formulaire</a></p>
+    <p class="mt-7 text-sm"><a class="font-semibold text-blue-700 underline decoration-blue-200 underline-offset-4 hover:text-blue-900" href="index.php">Retour au formulaire</a></p>
 </main>
 </body>
 </html>
