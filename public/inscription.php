@@ -38,8 +38,8 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email, 'UTF-8') > 2
 if ($message === '') {
     fail('Veuillez renseigner votre texte.');
 }
-if (mb_strlen($message, 'UTF-8') > 255) {
-    fail('Votre texte ne doit pas dépasser 255 caractères.');
+if (mb_strlen($message, 'UTF-8') > 75) {
+    fail('Votre texte ne doit pas dépasser 75 caractères.');
 }
 
 $emailNormalized = mb_strtolower($email, 'UTF-8');

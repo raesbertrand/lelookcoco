@@ -26,7 +26,7 @@ unset($_SESSION['flash']);
 <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
     <header class="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
         <span class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700">
-            <span aria-hidden="true">✦</span> Une aventure à partager
+            <span aria-hidden="true" class="text-lg">🎭</span> Une aventure à partager
         </span>
         <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
             Et si on jouait <span class="text-blue-600">ensemble&nbsp;?</span>
@@ -83,13 +83,16 @@ unset($_SESSION['flash']);
                         id="message"
                         name="message"
                         rows="5"
-                        maxlength="255"
+                        maxlength="75"
                         aria-describedby="message-help"
                         required
                         placeholder="Un personnage qui vous inspire, une idée, une envie…"
                         class="block w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-base leading-6 text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100"
                     ></textarea>
-                    <p id="message-help" class="mt-2 text-sm text-slate-500">255 caractères maximum.</p>
+                    <div class="mt-2 flex items-center justify-between gap-3 text-sm">
+                        <p id="message-help" class="text-slate-500">75 caractères maximum.</p>
+                        <p class="shrink-0 font-semibold tabular-nums text-slate-600" aria-live="polite" aria-atomic="true"><span id="message-count">0</span> / 75</p>
+                    </div>
                 </div>
 
                 <button type="submit" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-blue-700 active:bg-blue-800">
@@ -133,7 +136,7 @@ unset($_SESSION['flash']);
             </div>
 
             <div class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6">
-                <div class="flex items-center gap-2 text-sm font-semibold text-amber-300"><span aria-hidden="true">✦</span> Exemple de situation</div>
+                <div class="flex items-center gap-2 text-sm font-semibold text-amber-300"><span aria-hidden="true" class="text-lg">🎭</span> Exemple de situation</div>
                 <p class="mt-3 text-lg font-semibold leading-7 text-white">Le dernier métro vient de partir.</p>
                 <p class="mt-2 text-sm leading-6 text-slate-300">Sur le quai presque vide, un téléphone abandonné se met à sonner. Une annonce étrange retentit dans les haut-parleurs. Que fait ton personnage&nbsp;?</p>
                 <div class="mt-4 flex flex-wrap gap-2">
@@ -149,5 +152,19 @@ unset($_SESSION['flash']);
         Une bonne histoire commence souvent par une simple idée.
     </footer>
 </main>
+<script>
+    (() => {
+        const message = document.getElementById('message');
+        const counter = document.getElementById('message-count');
+        if (!message || !counter) return;
+
+        const updateCounter = () => {
+            counter.textContent = String(Array.from(message.value).length);
+        };
+
+        message.addEventListener('input', updateCounter);
+        updateCounter();
+    })();
+</script>
 </body>
 </html>
