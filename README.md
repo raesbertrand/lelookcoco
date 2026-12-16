@@ -30,3 +30,8 @@ Utiliser WAMP ou un serveur PHP avec les extensions `mbstring` et `fileinfo` né
 Aucune installation Node.js ou npm n'est nécessaire sur OVH. Le navigateur charge Tailwind CSS depuis le CDN. Le site requiert PHP 8.6 et un système d'envoi de courriel fonctionnel (`mail()` ou configuration locale équivalente).
 
 Attention : le Play CDN Tailwind est prévu pour le développement et le prototypage ; pour une production durable, préférer ultérieurement un fichier CSS compilé et versionné.
+
+
+### Fond graphique
+
+Le fond de scène fourni pour la soirée est intégré dans `public/images/fond-carnaval.webp` et utilisé sur la page d’inscription ainsi que sur la page de confirmation.
