@@ -129,26 +129,26 @@ unset($_SESSION['flash']);
                     <div>
                         <h3 class="font-semibold text-white">Trouve un déguisement</h3>
                         <p class="mt-1 text-sm leading-6 text-slate-300">Un métier, un personnage célèbre, un cliché...</p>
-                        <p class="mt-1 text-sm leading-6 text-slate-300"><span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">Exemple 1 : tu te déguise en pompier</span></p>
-                        <p class="mt-1 text-sm leading-6 text-slate-300"><span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">Exemple 2 : tu te déguise en Jordan Bardella</span></p>
-                    </div>
-                </div>
-                <div class="flex gap-4">
-                    <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-300/15 font-bold text-amber-200">01</span>
-                    <div>
-                        <h3 class="font-semibold text-white">Imagine ton personnage ou un trait de caractère particulier.</h3>
-                        <p class="mt-1 text-sm leading-6 text-slate-300">Droitard, gaucho, maladroit... Tu peux ajouter un détail à ton déguisement pour trahir un peu ton perso ou pimenter ton costume.</p>
-                        <p class="mt-1 text-sm leading-6 text-slate-300"><span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">Exemple 1 : tu as le vertige</span></p>
-                        <p class="mt-1 text-sm leading-6 text-slate-300"><span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">Exemple 2 : tu es quelqu'un d'ouvert sur le monde et profondément humaniste.</span></p>
+                        <p class="mt-4 flex flex-wrap gap-2"><span class="rounded-full bg-white/10 px-3 py-1.5 text-xs text-slate-200">Exemple 1 : tu te déguise en pompier</span></p>
+                        <p class="mt-4 flex flex-wrap gap-2"><span class="rounded-full bg-white/10 px-3 py-1.5 text-xs text-slate-200">Exemple 2 : tu te déguise en Jordan Bardella</span></p>
                     </div>
                 </div>
                 <div class="flex gap-4">
                     <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-300/15 font-bold text-amber-200">02</span>
                     <div>
+                        <h3 class="font-semibold text-white">Imagine ton personnage secret</h3>
+                        <p class="mt-1 text-sm leading-6 text-slate-300">Droitard, gaucho, maladroit... Tu peux ajouter un détail à ton déguisement pour trahir un peu ton perso ou pimenter ton costume.</p>
+                        <p class="mt-4 flex flex-wrap gap-2"><span class="rounded-full bg-white/10 px-3 py-1.5 text-xs text-slate-200">Exemple 1 : tu as le vertige</span></p>
+                        <p class="mt-4 flex flex-wrap gap-2"><span class="rounded-full bg-white/10 px-3 py-1.5 text-xs text-slate-200">Exemple 2 : tu es quelqu'un d'ouvert sur le monde et profondément humaniste.</span></p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-300/15 font-bold text-amber-200">03</span>
+                    <div>
                         <h3 class="font-semibold text-white">Donne une punchline</h3>
                         <p class="mt-1 text-sm leading-6 text-slate-300">Résume en une phrase ton personnage.</p>
-                        <p class="mt-1 text-sm leading-6 text-slate-300"><span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">Exemple 1 : "Je ne suis jamais monté sur une échelle"</span></p>
-                        <p class="mt-1 text-sm leading-6 text-slate-300"><span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">Exemple 2 : "We are the world"</span></p>
+                        <p class="mt-4 flex flex-wrap gap-2"><span class="rounded-full bg-white/10 px-3 py-1.5 text-xs text-slate-200">Exemple 1 : "Je ne suis jamais monté sur une échelle"</span></p>
+                        <p class="mt-4 flex flex-wrap gap-2"><span class="rounded-full bg-white/10 px-3 py-1.5 text-xs text-slate-200">Exemple 2 : "We are the world"</span></p>
                     </div>
                 </div>
             </div>
