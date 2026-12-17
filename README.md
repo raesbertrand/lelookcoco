@@ -35,3 +35,18 @@ Attention : le Play CDN Tailwind est prévu pour le développement et le prototy
 ### Fond graphique
 
 Le fond de scène fourni pour la soirée est intégré dans `public/images/fond-carnaval.webp` et utilisé sur la page d’inscription ainsi que sur la page de confirmation.
+
+
+## Téléchargement privé des inscriptions
+
+La page `public/data.php` est accessible à l'adresse `/data.php` (aucun lien n'est ajouté au site). Elle demande un mot de passe administrateur configuré dans `.env` avec `ADMIN_PASSWORD_HASH`.
+
+Pour générer le hash du mot de passe avec PHP :
+
+```bash
+php -r "echo password_hash('VotreMotDePasseLong', PASSWORD_DEFAULT), PHP_EOL;"
+```
+
+Copier le résultat dans `.env` : `ADMIN_PASSWORD_HASH="..."`. Ne jamais publier le mot de passe ni le hash. Utiliser un mot de passe unique et long, et accéder à cette page uniquement en HTTPS.
+
+L'export contient les inscriptions confirmées uniquement. Les adresses e-mail étant stockées sous forme d'empreinte HMAC dans l'application, l'export fournit cette empreinte, la punchline et les dates ; il ne peut pas restituer les adresses e-mail originales.
