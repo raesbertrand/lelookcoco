@@ -4,9 +4,9 @@ Application PHP sans framework ni dépendance PHP externe, compatible avec PHP 8
 
 ## Présentation
 
-- Formulaire d'inscription avec adresse e-mail et texte limité à 255 caractères.
+- Formulaire d'inscription avec adresse e-mail et texte limité à 75 caractères.
 - Double confirmation par e-mail.
-- Confirmation explicite par POST (les robots d'aperçu de liens ne confirment pas automatiquement).
+- Confirmation automatique à l’ouverture du lien GET reçu par e-mail (aucun clic supplémentaire sur la page).
 - Stockage CSV avec verrouillage des écritures.
 - Adresse e-mail représentée par un HMAC-SHA-256 dans les fichiers CSV.
 - Nouvelle inscription en attente sans écraser une inscription déjà confirmée.

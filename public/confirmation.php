@@ -3,47 +3,40 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/_init.php';
 
-$message = null;
-$status = 200;
+// Le jeton reçu par e-mail est un secret à usage unique : il suffit à
+// autoriser la confirmation et ne dépend pas d'une session navigateur.
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Referrer-Policy: no-referrer');
 
-if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    $postedCsrf = (string) ($_POST['csrf_token'] ?? '');
-    if ($postedCsrf === '' || !hash_equals(csrfToken(), $postedCsrf)) {
-        $message = 'Votre session a expiré. Merci de rouvrir le lien reçu par e-mail.';
-        $status = 400;
-    } else {
-        $token = (string) ($_POST['token'] ?? '');
-
-        if (!preg_match('/\A[a-f0-9]{64}\z/', $token)) {
-            $message = 'Ce lien de confirmation est invalide.';
-            $status = 400;
-        } else {
-            try {
-                $confirmed = $storage->confirmPending(
-                    hash('sha256', $token),
-                    $config['pending_ttl_seconds']
-                );
-                $message = $confirmed
-                    ? 'Votre inscription est confirmée. Merci !'
-                    : 'Ce lien est invalide, a déjà été utilisé ou a expiré. Vous pouvez effectuer une nouvelle demande.';
-                $status = $confirmed ? 200 : 400;
-            } catch (Throwable $exception) {
-                error_log('Erreur confirmation : ' . $exception->getMessage());
-                $message = 'Une erreur technique est survenue. Merci de réessayer plus tard.';
-                $status = 500;
-            }
-        }
-    }
-} elseif ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    $token = (string) ($_GET['token'] ?? '');
-    if (!preg_match('/\A[a-f0-9]{64}\z/', $token)) {
-        $message = 'Ce lien de confirmation est invalide.';
-        $status = 400;
-    }
-} else {
-    header('Allow: GET, POST');
+if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+    header('Allow: GET');
     http_response_code(405);
     exit('Méthode non autorisée.');
+}
+
+$message = null;
+$status = 200;
+$token = (string) ($_GET['token'] ?? '');
+
+if (!preg_match('/\A[a-f0-9]{64}\z/', $token)) {
+    $message = 'Ce lien de confirmation est invalide.';
+    $status = 400;
+} else {
+    try {
+        $confirmed = $storage->confirmPending(
+            hash('sha256', $token),
+            $config['pending_ttl_seconds']
+        );
+        $message = $confirmed
+            ? 'Votre inscription est confirmée. Merci !'
+            : 'Ce lien est invalide, a déjà été utilisé ou a expiré. Vous pouvez effectuer une nouvelle demande.';
+        $status = $confirmed ? 200 : 400;
+    } catch (Throwable $exception) {
+        error_log('Erreur confirmation : ' . $exception->getMessage());
+        $message = 'Une erreur technique est survenue. Merci de réessayer plus tard.';
+        $status = 500;
+    }
 }
 
 http_response_code($status);
@@ -75,16 +68,7 @@ http_response_code($status);
 <main class="w-full max-w-xl rounded-3xl border border-amber-200/80 bg-[#fffdf8]/95 p-7 shadow-xl backdrop-blur-sm sm:p-10">
     <span class="inline-flex rounded-full bg-[#7b1720]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#7b1720]">Inscription</span>
     <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-950">Confirmation</h1>
-    <?php if ($message !== null): ?>
-        <p class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 leading-7 text-slate-700" role="status" aria-live="polite"><?= e($message) ?></p>
-    <?php else: ?>
-        <p class="mt-4 leading-7 text-slate-600">Pour terminer ton inscription, confirme ta demande en cliquant sur le bouton ci-dessous.</p>
-        <form class="mt-7" method="get" action="confirmation.php">
-            <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
-            <input type="hidden" name="token" value="<?= e($token) ?>">
-            <button type="submit" class="w-full rounded-xl bg-[#8f1824] px-5 py-3.5 font-semibold text-white transition hover:bg-[#70111b]">Confirmer mon inscription</button>
-        </form>
-    <?php endif; ?>
+    <p class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 leading-7 text-slate-700" role="status" aria-live="polite"><?= e($message) ?></p>
     <p class="mt-7 text-sm"><a class="font-semibold text-[#8f1824] underline decoration-amber-400 underline-offset-4 hover:text-[#560c14]" href="index.php">Retour au formulaire</a></p>
 </main>
 </body>
