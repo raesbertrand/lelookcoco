@@ -6,7 +6,7 @@ require_once __DIR__ . '/_init.php';
 $message = null;
 $status = 200;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $postedCsrf = (string) ($_POST['csrf_token'] ?? '');
     if ($postedCsrf === '' || !hash_equals(csrfToken(), $postedCsrf)) {
         $message = 'Votre session a expiré. Merci de rouvrir le lien reçu par e-mail.';
@@ -79,7 +79,7 @@ http_response_code($status);
         <p class="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 leading-7 text-slate-700" role="status" aria-live="polite"><?= e($message) ?></p>
     <?php else: ?>
         <p class="mt-4 leading-7 text-slate-600">Pour terminer ton inscription, confirme ta demande en cliquant sur le bouton ci-dessous.</p>
-        <form class="mt-7" method="post" action="confirmation.php">
+        <form class="mt-7" method="get" action="confirmation.php">
             <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
             <input type="hidden" name="token" value="<?= e($token) ?>">
             <button type="submit" class="w-full rounded-xl bg-[#8f1824] px-5 py-3.5 font-semibold text-white transition hover:bg-[#70111b]">Confirmer mon inscription</button>

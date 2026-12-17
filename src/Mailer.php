@@ -36,21 +36,21 @@ final class Mailer
         $html = <<<HTML
 <!doctype html>
 <html lang="fr">
-<head><meta charset="UTF-8"><title>Confirmation d'inscription</title></head>
+<head><meta charset="UTF-8"><title>Confirmation punchline nouvel an 2027</title></head>
 <body>
 <p>Bonjour,</p>
-<p>Vous avez demandé une inscription à notre événement.</p>
-<p>Voici le texte que vous avez renseigné :</p>
+<p>On verra si tu as le look !</p>
+<p>Voici le texte que tu as renseigné :</p>
 <blockquote>{$safeMessage}</blockquote>
-<p><a href="{$safeUrl}">Confirmer mon inscription</a></p>
+<p><a href="{$safeUrl}">Confirme ta punch line en cliquant ici</a></p>
 <p>Ce lien est valable 24 heures. Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.</p>
 </body>
 </html>
 HTML;
 
-        $plain = "Bonjour,\n\nVous avez demandé une inscription à notre événement.\n\n"
-            . "Votre texte :\n" . $message . "\\n\\n"
-            . "Confirmez votre inscription :\\n" . $confirmationUrl . "\\n\\n"
+        $plain = "Bonjour,\n\nOn verra si tu as le look !\n\n"
+            . "Voici le texte que tu as renseigné :\n" . $message . "\\n\\n"
+            . "Confirme ta punch line en cliquant ici :\\n" . $confirmationUrl . "\\n\\n"
             . "Ce lien est valable 24 heures.";
 
         $boundary = '=_Part_' . bin2hex(random_bytes(16));
