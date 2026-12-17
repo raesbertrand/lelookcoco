@@ -31,16 +31,16 @@ unset($_SESSION['flash']);
 </head>
 <body class="min-h-screen text-slate-900 antialiased">
 <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
-    <header class="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-        <!-- <span class="inline-flex items-center gap-2 rounded-full border border-amber-200/70 bg-[#fff8e8]/95 px-4 py-1.5 text-sm font-semibold text-[#7b1720] shadow-sm">
-            <span aria-hidden="true" class="text-lg">🎭</span> Une aventure à partager
-        </span> -->
-        <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-            T'as le look <span class="text-amber-300">coco&nbsp;?</span>
-        </h1>
-        <p class="mx-auto mt-5 max-w-2xl text-base leading-7 text-white drop-shadow sm:text-lg">
-            Avez vous vraiment le look de vos idées ?
-        </p>
+    <header class="mx-auto mb-10 flex max-w-3xl justify-center sm:mb-12">
+        <h1 class="sr-only">T'as le look coco ?</h1>
+        <img
+            src="images/logo-look-coco.webp"
+            alt="T'as le look coco ? Avez-vous vraiment le look de vos idées ?"
+            width="889"
+            height="826"
+            fetchpriority="high"
+            class="h-auto w-full max-w-[min(100%,560px)] drop-shadow-2xl"
+        >
     </header>
 
     <div class="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
@@ -116,7 +116,7 @@ unset($_SESSION['flash']);
                 <!-- <span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">Simple & collectif</span> -->
             </div>
             <h2 id="game-title" class="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">Un look, un perso</h2>
-            <p class="mt-4 leading-7 text-slate-300">C'est un genre de secret story, quelques part entre le carnaval et le jeu de rôle.</p>
+            <p class="mt-4 leading-7 text-slate-300">C'est un genre de secret story, quelque part entre le carnaval et le jeu de rôle.</p>
 
             <div class="mt-8 space-y-5">
                 <div class="flex gap-4">
@@ -142,7 +142,7 @@ unset($_SESSION['flash']);
                     <div>
                         <h3 class="font-semibold text-white">Donne une punchline</h3>
                         <p class="mt-1 text-sm leading-6 text-slate-300">Résume en une phrase ton personnage.</p>
-                        <p class="mt-1 text-sm leading-6 text-slate-300"><span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">Exemple 1 : "Je ne suis jamais montée sur une échelle"</span></p>
+                        <p class="mt-1 text-sm leading-6 text-slate-300"><span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">Exemple 1 : "Je ne suis jamais monté sur une échelle"</span></p>
                         <p class="mt-1 text-sm leading-6 text-slate-300"><span class="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-slate-200">Exemple 2 : "We are the world"</span></p>
                     </div>
                 </div>
@@ -151,7 +151,7 @@ unset($_SESSION['flash']);
             <div class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-5 sm:p-6">
                 <div class="flex items-center gap-2 text-sm font-semibold text-amber-300"><span aria-hidden="true" class="text-lg">🎭</span> But du jeu</div>
                 <p class="mt-3 text-lg font-semibold leading-7 text-white">Trouvons les persos !</p>
-                <p class="mt-2 text-sm leading-6 text-slate-300">Toutes les punchlines seront imprimées sur des étiquettes. Au fil des discussions dans la soirée, quand tu penses avoir trouvé le propriétaires de l'une d'elle, donne la lui l'étiquette et la personne l'accrochera  son déguisement.</p>
+                <p class="mt-2 text-sm leading-6 text-slate-300">Toutes les punchlines seront imprimées sur des étiquettes. Au fil des discussions dans la soirée, quand tu penses avoir trouvé le propriétaire de l'une d'elles, donne la lui et la personne l'accrochera à son déguisement.</p>
                 <div class="mt-4 flex flex-wrap gap-2">
                     <span class="rounded-full bg-white/10 px-3 py-1.5 text-xs text-slate-200">Les étiquettes sont redistribuables à volonté</span>
                     <span class="rounded-full bg-white/10 px-3 py-1.5 text-xs text-slate-200">A minuit, on révèle tout !</span>
