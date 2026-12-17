@@ -43,6 +43,11 @@ unset($_SESSION['flash']);
         >
     </header>
 
+    <aside class="mx-auto mb-7 flex max-w-3xl items-center gap-3 rounded-2xl border border-amber-300/70 bg-[#fff8df]/95 px-4 py-3 text-[#5b1017] shadow-lg backdrop-blur-sm sm:mb-9 sm:px-5 sm:py-4" aria-label="Information sur les règles du jeu">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#8f1824] text-xl text-amber-100" aria-hidden="true">↓</span>
+        <p class="text-sm font-semibold leading-6 sm:text-base">Le rappel des règles du jeu se trouve en bas de page. Pense à faire défiler pour le retrouver !</p>
+    </aside>
+
     <div class="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
         <!-- Carte d'inscription : le traitement PHP reste inchangé. -->
         <section class="rounded-3xl border border-amber-200/80 bg-[#fffdf8]/95 p-6 shadow-xl backdrop-blur-sm sm:p-8" aria-labelledby="registration-title">
